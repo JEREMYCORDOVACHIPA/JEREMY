@@ -1,0 +1,26 @@
+---
+title: "Examen Final - Sistematización y Métodos Estadísticos"
+author: "Jeremy Jordanky Córdova Chipa"
+format: html
+---
+
+## 1. Cargar datos y revisar variables
+
+```{r}
+#| label: carga-datos
+#| message: false
+#| warning: false
+
+library(tidyverse)
+library(broom)
+library(rstatix)
+
+datos <- read_csv("C:/Users/Ana Chipa/Downloads/datos_salud_actividad_fisica.csv", show_col_types = FALSE) |>
+  mutate(
+    id = as.character(id),
+    sexo = factor(sexo, levels = c("Femenino", "Masculino")),
+    actividad_fisica = factor(actividad_fisica, levels = c("Baja", "Moderada", "Alta"), ordered = TRUE),
+    calidad_sueno = factor(calidad_sueno, levels = c("Regular", "Buena"), ordered = TRUE)
+  )
+
+glimpse(datos)
